@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\ProfilController;
@@ -45,6 +46,13 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     // Temporaire : remplacé par Admin/DashboardController (Membre B — B9).
     Route::view('/', 'espace.accueil', ['titre' => 'Tableau de bord administrateur'])->name('dashboard');
+
+    // Comptes utilisateurs (Membre A — A3)
+    Route::resource('comptes', UserController::class)
+        ->except(['show', 'destroy'])
+        ->parameters(['comptes' => 'user']);
+    Route::put('comptes/{user}/mot-de-passe', [UserController::class, 'resetPassword'])
+        ->name('comptes.password');
 });
 
 /*

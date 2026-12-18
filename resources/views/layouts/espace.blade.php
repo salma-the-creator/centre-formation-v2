@@ -13,6 +13,9 @@
     <nav>
         <strong>{{ auth()->user()->name }}</strong> ({{ auth()->user()->role }})
         | <a href="{{ route(auth()->user()->dashboardRoute()) }}">Tableau de bord</a>
+        @if (auth()->user()->isAdmin())
+            | <a href="{{ route('admin.comptes.index') }}">Comptes</a>
+        @endif
         | <a href="{{ route('profil.edit') }}">Mon profil</a>
         | <form method="POST" action="{{ route('logout') }}" style="display:inline">
             @csrf
