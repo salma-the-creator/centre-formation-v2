@@ -16,6 +16,7 @@
         @if (auth()->user()->isAdmin())
             | <a href="{{ route('admin.comptes.index') }}">Comptes</a>
             | <a href="{{ route('admin.categories.index') }}">Catégories</a>
+            | <a href="{{ route('admin.etudiants.index') }}">Étudiants</a>
         @endif
         | <a href="{{ route('profil.edit') }}">Mon profil</a>
         | <form method="POST" action="{{ route('logout') }}" style="display:inline">

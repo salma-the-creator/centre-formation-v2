@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CategorieController;
+use App\Http\Controllers\Admin\EtudiantController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
@@ -51,6 +52,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     // Catégories (Membre A — A4)
     Route::resource('categories', CategorieController::class)
         ->parameters(['categories' => 'categorie']);
+
+    // Étudiants (Membre A — A5)
+    Route::resource('etudiants', EtudiantController::class);
 
     // Comptes utilisateurs (Membre A — A3)
     Route::resource('comptes', UserController::class)
