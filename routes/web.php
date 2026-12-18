@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\CategorieController;
 use App\Http\Controllers\Admin\EtudiantController;
 use App\Http\Controllers\Admin\FormateurController;
+use App\Http\Controllers\Admin\FormationController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
@@ -63,6 +64,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     // Formateurs (Membre A — A6)
     Route::resource('formateurs', FormateurController::class);
+
+    // Formations (Membre A — A7)
+    Route::resource('formations', FormationController::class);
 
     // Comptes utilisateurs (Membre A — A3)
     Route::resource('comptes', UserController::class)
