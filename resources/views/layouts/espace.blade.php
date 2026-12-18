@@ -19,6 +19,7 @@
             | <a href="{{ route('admin.etudiants.index') }}">Étudiants</a>
             | <a href="{{ route('admin.formateurs.index') }}">Formateurs</a>
             | <a href="{{ route('admin.formations.index') }}">Formations</a>
+            | <a href="{{ route('admin.inscriptions.index') }}">Inscriptions</a>
         @endif
         | <a href="{{ route('profil.edit') }}">Mon profil</a>
         | <form method="POST" action="{{ route('logout') }}" style="display:inline">

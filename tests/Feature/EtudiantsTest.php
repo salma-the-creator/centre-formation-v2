@@ -45,17 +45,23 @@ class EtudiantsTest extends TestCase
         ], $surcharge);
     }
 
-    /** Une inscription exige un groupe : table minimale si la migration de B n'est pas encore là. */
+    /**
+     * Une inscription exige un groupe : GroupeFactory du Membre B si elle existe,
+     * sinon une table minimale le temps que la migration groupes soit fusionnée.
+     */
     private function creerInscription(Etudiant $etudiant): void
     {
-        if (! Schema::hasTable('groupes')) {
-            Schema::create('groupes', function (Blueprint $table) {
-                $table->id();
-                $table->foreignId('formation_id');
-            });
+        if (class_exists(Groupe::class)) {
+            $groupeId = Groupe::factory()->create()->id;
+        } else {
+            if (! Schema::hasTable('groupes')) {
+                Schema::create('groupes', function (Blueprint $table) {
+                    $table->id();
+                    $table->foreignId('formation_id');
+                });
+            }
+            $groupeId = DB::table('groupes')->insertGetId(['formation_id' => Formation::factory()->create()->id]);
         }
-
-        $groupeId = DB::table('groupes')->insertGetId(['formation_id' => Formation::factory()->create()->id]);
 
         DB::table('inscriptions')->insert([
             'etudiant_id' => $etudiant->id,

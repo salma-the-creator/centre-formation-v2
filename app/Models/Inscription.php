@@ -46,6 +46,17 @@ class Inscription extends Model
         return $this->belongsTo(Groupe::class);
     }
 
+    public const LIBELLES_STATUT = [
+        self::STATUT_EN_ATTENTE => 'En attente',
+        self::STATUT_CONFIRMEE => 'Confirmée',
+        self::STATUT_ANNULEE => 'Annulée',
+    ];
+
+    public function getStatutLibelleAttribute(): string
+    {
+        return self::LIBELLES_STATUT[$this->statut] ?? $this->statut;
+    }
+
     /** En attente ou confirmée = place occupée dans le groupe. */
     public function scopeOccupePlace(Builder $query): Builder
     {
