@@ -9,7 +9,6 @@ use App\Models\Groupe;
 use App\Models\Inscription;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -26,12 +25,6 @@ use Illuminate\View\View;
  */
 class InscriptionController extends Controller
 {
-    /**
-     * Statuts d'un groupe qui accepte encore des inscriptions.
-     * À garder identiques aux valeurs de la migration groupes (Membre B — B4).
-     */
-    public const STATUTS_GROUPE_OUVERT = ['planifie', 'en_cours'];
-
     public function index(Request $request): View
     {
         $recherche = trim((string) $request->query('recherche'));
@@ -76,7 +69,7 @@ class InscriptionController extends Controller
         $groupesDisponibles = class_exists(Groupe::class);
 
         $groupes = $etudiant && $formation && $groupesDisponibles
-            ? $this->groupesOuverts($formation)
+            ? $formation->groupesOuverts()
             : collect();
 
         return view('admin.inscriptions.create', compact(
@@ -164,22 +157,9 @@ class InscriptionController extends Controller
             ->with('success', 'Statut mis à jour : '.$inscription->statut_libelle.'.');
     }
 
-    /** Groupes ouverts d'une formation, avec le nombre de places libres. */
-    private function groupesOuverts(Formation $formation): Collection
-    {
-        return Groupe::query()
-            ->where('formation_id', $formation->id)
-            ->whereIn('statut', self::STATUTS_GROUPE_OUVERT)
-            ->with('formateur')
-            ->withCount(['inscriptions as places_occupees' => fn ($q) => $q->occupePlace()])
-            ->orderBy('nom')
-            ->get()
-            ->each(fn (Groupe $g) => $g->setAttribute('places_restantes', max(0, $g->capacite - $g->places_occupees)));
-    }
-
     private function verifierGroupeOuvert(Groupe $groupe): void
     {
-        if (! in_array($groupe->statut, self::STATUTS_GROUPE_OUVERT, true)) {
+        if (! in_array($groupe->statut, Formation::STATUTS_GROUPE_OUVERT, true)) {
             throw ValidationException::withMessages([
                 'groupe_id' => 'Ce groupe n\'accepte plus d\'inscriptions.',
             ]);

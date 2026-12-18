@@ -21,6 +21,13 @@
             | <a href="{{ route('admin.formations.index') }}">Formations</a>
             | <a href="{{ route('admin.inscriptions.index') }}">Inscriptions</a>
         @endif
+        @if (auth()->user()->isEtudiant())
+            | <a href="{{ route('etudiant.formations') }}">Mes formations</a>
+            | <a href="{{ route('etudiant.emploi-du-temps') }}">Emploi du temps</a>
+            | <a href="{{ route('etudiant.absences') }}">Absences</a>
+            | <a href="{{ route('etudiant.paiements') }}">Paiements</a>
+        @endif
+        | <a href="{{ route('accueil') }}">Site</a>
         | <a href="{{ route('profil.edit') }}">Mon profil</a>
         | <form method="POST" action="{{ route('logout') }}" style="display:inline">
             @csrf

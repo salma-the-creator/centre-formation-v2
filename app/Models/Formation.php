@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 
 #[Fillable([
@@ -22,6 +23,12 @@ class Formation extends Model
     use HasFactory;
 
     public const NIVEAUX = ['debutant', 'intermediaire', 'avance'];
+
+    /**
+     * Statuts d'un groupe qui accepte encore des inscriptions.
+     * À garder identiques aux valeurs de la migration groupes (Membre B — B4).
+     */
+    public const STATUTS_GROUPE_OUVERT = ['planifie', 'en_cours'];
 
     protected $table = 'formations';
 
@@ -78,5 +85,25 @@ class Formation extends Model
     public function scopeCatalogue(Builder $query): Builder
     {
         return $query->where('disponible', true)->where('archivee', false);
+    }
+
+    /**
+     * Groupes qui acceptent encore des inscriptions, avec places_restantes calculées.
+     * Utilisé par l'inscription (A8) et la fiche publique d'une formation (A9).
+     * Vide tant que le modèle Groupe (Membre B — B1) n'est pas fusionné.
+     */
+    public function groupesOuverts(): Collection
+    {
+        if (! class_exists(Groupe::class)) {
+            return collect();
+        }
+
+        return $this->groupes()
+            ->whereIn('statut', self::STATUTS_GROUPE_OUVERT)
+            ->with('formateur')
+            ->withCount(['inscriptions as places_occupees' => fn ($q) => $q->occupePlace()])
+            ->orderBy('nom')
+            ->get()
+            ->each(fn ($g) => $g->setAttribute('places_restantes', max(0, $g->capacite - $g->places_occupees)));
     }
 }
