@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Etudiant;
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -13,14 +14,6 @@ use Tests\TestCase;
 class AuthentificationTest extends TestCase
 {
     use RefreshDatabase;
-
-    public function test_l_accueil_envoie_vers_la_connexion_ou_le_tableau_de_bord(): void
-    {
-        $this->get('/')->assertRedirect('/login');
-
-        $this->actingAs(User::factory()->admin()->create())
-            ->get('/')->assertRedirect('/admin');
-    }
 
     public function test_la_page_de_connexion_s_affiche(): void
     {
@@ -40,6 +33,9 @@ class AuthentificationTest extends TestCase
     public function test_connexion_redirige_vers_le_tableau_de_bord_du_role(string $role, string $url): void
     {
         $user = User::factory()->create(['role' => $role]);
+        if ($role === 'etudiant') {
+            Etudiant::factory()->create(['user_id' => $user->id]); // l'espace étudiant exige une fiche
+        }
 
         $this->post('/login', ['email' => $user->email, 'password' => 'password'])
             ->assertRedirect($url);

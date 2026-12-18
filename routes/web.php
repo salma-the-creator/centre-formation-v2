@@ -8,7 +8,9 @@ use App\Http\Controllers\Admin\InscriptionController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\Etudiant\EspaceEtudiantController;
 use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,13 +18,13 @@ use Illuminate\Support\Facades\Route;
 | Espace public (Membre A — A9)
 |--------------------------------------------------------------------------
 */
-// Temporaire, en attendant la page d'accueil publique (A9) :
-// visiteur -> page de connexion ; utilisateur connecté -> son tableau de bord.
-Route::get('/', function () {
-    return auth()->check()
-        ? redirect()->route(auth()->user()->dashboardRoute())
-        : redirect()->route('login');
-})->name('accueil');
+Route::get('/', [SiteController::class, 'accueil'])->name('accueil');
+Route::get('/le-centre', [SiteController::class, 'presentation'])->name('presentation');
+Route::get('/formations', [SiteController::class, 'catalogue'])->name('catalogue');
+Route::get('/formations/{formation}', [SiteController::class, 'formation'])->name('formation.detail');
+Route::get('/contact', [SiteController::class, 'contact'])->name('contact');
+Route::post('/contact', [SiteController::class, 'envoyerContact'])
+    ->middleware('throttle:5,1')->name('contact.envoyer');
 
 /*
 |--------------------------------------------------------------------------
@@ -98,6 +100,10 @@ Route::middleware(['auth', 'role:formateur'])->prefix('formateur')->name('format
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'role:etudiant'])->prefix('etudiant')->name('etudiant.')->group(function () {
-    // Temporaire : remplacé par Etudiant/EspaceEtudiantController (Membre A — A9).
-    Route::view('/', 'espace.accueil', ['titre' => 'Espace étudiant'])->name('dashboard');
+    // Espace étudiant (Membre A — A9) : uniquement le dossier de l'étudiant connecté.
+    Route::get('/', [EspaceEtudiantController::class, 'dashboard'])->name('dashboard');
+    Route::get('/formations', [EspaceEtudiantController::class, 'formations'])->name('formations');
+    Route::get('/emploi-du-temps', [EspaceEtudiantController::class, 'emploiDuTemps'])->name('emploi-du-temps');
+    Route::get('/absences', [EspaceEtudiantController::class, 'absences'])->name('absences');
+    Route::get('/paiements', [EspaceEtudiantController::class, 'paiements'])->name('paiements');
 });
