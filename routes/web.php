@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\CategorieController;
 use App\Http\Controllers\Admin\EtudiantController;
 use App\Http\Controllers\Admin\FormateurController;
 use App\Http\Controllers\Admin\FormationController;
+use App\Http\Controllers\Admin\InscriptionController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
@@ -67,6 +68,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     // Formations (Membre A — A7)
     Route::resource('formations', FormationController::class);
+
+    // Inscriptions (Membre A — A8) : pas de suppression, on annule (historique).
+    Route::resource('inscriptions', InscriptionController::class)->only(['index', 'create', 'store', 'show']);
+    Route::patch('inscriptions/{inscription}/statut', [InscriptionController::class, 'updateStatut'])
+        ->name('inscriptions.statut');
 
     // Comptes utilisateurs (Membre A — A3)
     Route::resource('comptes', UserController::class)
