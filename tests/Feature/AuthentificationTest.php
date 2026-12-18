@@ -14,6 +14,14 @@ class AuthentificationTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_l_accueil_envoie_vers_la_connexion_ou_le_tableau_de_bord(): void
+    {
+        $this->get('/')->assertRedirect('/login');
+
+        $this->actingAs(User::factory()->admin()->create())
+            ->get('/')->assertRedirect('/admin');
+    }
+
     public function test_la_page_de_connexion_s_affiche(): void
     {
         $this->get('/login')->assertOk()->assertSee('Se souvenir de moi');

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CategorieController;
+use App\Http\Controllers\Admin\EtudiantController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
@@ -12,8 +13,12 @@ use Illuminate\Support\Facades\Route;
 | Espace public (Membre A — A9)
 |--------------------------------------------------------------------------
 */
+// Temporaire, en attendant la page d'accueil publique (A9) :
+// visiteur -> page de connexion ; utilisateur connecté -> son tableau de bord.
 Route::get('/', function () {
-    return view('welcome');
+    return auth()->check()
+        ? redirect()->route(auth()->user()->dashboardRoute())
+        : redirect()->route('login');
 })->name('accueil');
 
 /*
@@ -51,6 +56,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     // Catégories (Membre A — A4)
     Route::resource('categories', CategorieController::class)
         ->parameters(['categories' => 'categorie']);
+
+    // Étudiants (Membre A — A5)
+    Route::resource('etudiants', EtudiantController::class);
 
     // Comptes utilisateurs (Membre A — A3)
     Route::resource('comptes', UserController::class)
