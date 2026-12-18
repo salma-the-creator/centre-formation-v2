@@ -63,4 +63,14 @@ class User extends Authenticatable
     {
         return $this->role === self::ROLE_ETUDIANT;
     }
+
+    /** Nom de la route du tableau de bord selon le rôle (redirection après connexion). */
+    public function dashboardRoute(): string
+    {
+        return match ($this->role) {
+            self::ROLE_ADMIN => 'admin.dashboard',
+            self::ROLE_FORMATEUR => 'formateur.dashboard',
+            default => 'etudiant.dashboard',
+        };
+    }
 }

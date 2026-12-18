@@ -1,7 +1,68 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\ProfilController;
 use Illuminate\Support\Facades\Route;
 
+/*
+|--------------------------------------------------------------------------
+| Espace public (Membre A — A9)
+|--------------------------------------------------------------------------
+*/
 Route::get('/', function () {
     return view('welcome');
+})->name('accueil');
+
+/*
+|--------------------------------------------------------------------------
+| Authentification (Membre A — A2)
+|--------------------------------------------------------------------------
+*/
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:5,1');
+
+    Route::get('/mot-de-passe-oublie', [PasswordResetController::class, 'request'])->name('password.request');
+    Route::post('/mot-de-passe-oublie', [PasswordResetController::class, 'email'])
+        ->middleware('throttle:5,1')->name('password.email');
+    Route::get('/reinitialiser-mot-de-passe/{token}', [PasswordResetController::class, 'edit'])->name('password.reset');
+    Route::post('/reinitialiser-mot-de-passe', [PasswordResetController::class, 'update'])->name('password.update');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+
+    Route::get('/profil', [ProfilController::class, 'edit'])->name('profil.edit');
+    Route::put('/profil/mot-de-passe', [ProfilController::class, 'updatePassword'])->name('profil.password');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Espace administrateur
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    // Temporaire : remplacé par Admin/DashboardController (Membre B — B9).
+    Route::view('/', 'espace.accueil', ['titre' => 'Tableau de bord administrateur'])->name('dashboard');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Espace formateur
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'role:formateur'])->prefix('formateur')->name('formateur.')->group(function () {
+    // Temporaire : remplacé par Formateur/EspaceFormateurController (Membre B — B8).
+    Route::view('/', 'espace.accueil', ['titre' => 'Espace formateur'])->name('dashboard');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Espace étudiant
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'role:etudiant'])->prefix('etudiant')->name('etudiant.')->group(function () {
+    // Temporaire : remplacé par Etudiant/EspaceEtudiantController (Membre A — A9).
+    Route::view('/', 'espace.accueil', ['titre' => 'Espace étudiant'])->name('dashboard');
 });
