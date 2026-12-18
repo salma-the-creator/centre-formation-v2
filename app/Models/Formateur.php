@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 #[Fillable([
     'user_id', 'nom', 'prenom', 'telephone', 'specialite', 'diplome',
@@ -44,5 +45,11 @@ class Formateur extends Model
     public function getNomCompletAttribute(): string
     {
         return $this->prenom.' '.$this->nom;
+    }
+
+    /** URL publique de la photo (nécessite php artisan storage:link). */
+    public function getPhotoUrlAttribute(): ?string
+    {
+        return $this->photo ? Storage::disk('public')->url($this->photo) : null;
     }
 }
