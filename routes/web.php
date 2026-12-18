@@ -13,8 +13,12 @@ use Illuminate\Support\Facades\Route;
 | Espace public (Membre A — A9)
 |--------------------------------------------------------------------------
 */
+// Temporaire, en attendant la page d'accueil publique (A9) :
+// visiteur -> page de connexion ; utilisateur connecté -> son tableau de bord.
 Route::get('/', function () {
-    return view('welcome');
+    return auth()->check()
+        ? redirect()->route(auth()->user()->dashboardRoute())
+        : redirect()->route('login');
 })->name('accueil');
 
 /*
