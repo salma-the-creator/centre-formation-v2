@@ -1,0 +1,32 @@
+{{--
+    Layout MINIMAL (étape 0 #5) pour afficher les pages en attendant
+    le layout complet du Membre B (B2) : menus par rôle, alertes, CSS responsive.
+--}}
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title') — {{ config('app.name') }}</title>
+</head>
+<body>
+    <nav>
+        <strong>{{ auth()->user()->name }}</strong> ({{ auth()->user()->role }})
+        | <a href="{{ route(auth()->user()->dashboardRoute()) }}">Tableau de bord</a>
+        | <a href="{{ route('profil.edit') }}">Mon profil</a>
+        | <form method="POST" action="{{ route('logout') }}" style="display:inline">
+            @csrf
+            <button type="submit">Déconnexion</button>
+        </form>
+    </nav>
+    <hr>
+
+    @if (session('success'))
+        <p style="color: green">{{ session('success') }}</p>
+    @endif
+
+    <main>
+        @yield('content')
+    </main>
+</body>
+</html>
