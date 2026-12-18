@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Support\Facades\Storage;
 
 #[Fillable([
     'code', 'intitule', 'description', 'categorie_id', 'duree', 'prix',
@@ -48,6 +49,29 @@ class Formation extends Model
     public function inscriptions(): HasManyThrough
     {
         return $this->hasManyThrough(Inscription::class, Groupe::class);
+    }
+
+    /** URL publique de l'image (nécessite php artisan storage:link). */
+    public function getImageUrlAttribute(): ?string
+    {
+        return $this->image ? Storage::disk('public')->url($this->image) : null;
+    }
+
+    /** Libellé lisible : debutant -> Débutant. */
+    public function getNiveauLibelleAttribute(): string
+    {
+        return ['debutant' => 'Débutant', 'intermediaire' => 'Intermédiaire', 'avance' => 'Avancé'][$this->niveau] ?? $this->niveau;
+    }
+
+    /** Code proposé pour une nouvelle formation : F001, F002, ... */
+    public static function prochainCode(): string
+    {
+        $max = static::where('code', 'like', 'F%')
+            ->pluck('code')
+            ->map(fn (string $c) => (int) substr($c, 1))
+            ->max() ?? 0;
+
+        return 'F'.str_pad((string) ($max + 1), 3, '0', STR_PAD_LEFT);
     }
 
     /** Formations visibles dans le catalogue public. */
