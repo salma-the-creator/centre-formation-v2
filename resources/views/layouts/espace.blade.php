@@ -15,6 +15,7 @@
         | <a href="{{ route(auth()->user()->dashboardRoute()) }}">Tableau de bord</a>
         @if (auth()->user()->isAdmin())
             | <a href="{{ route('admin.comptes.index') }}">Comptes</a>
+            | <a href="{{ route('admin.categories.index') }}">Catégories</a>
         @endif
         | <a href="{{ route('profil.edit') }}">Mon profil</a>
         | <form method="POST" action="{{ route('logout') }}" style="display:inline">
@@ -26,6 +27,9 @@
 
     @if (session('success'))
         <p style="color: green">{{ session('success') }}</p>
+    @endif
+    @if (session('error'))
+        <p style="color: red">{{ session('error') }}</p>
     @endif
 
     <main>

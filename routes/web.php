@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CategorieController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
@@ -46,6 +47,10 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     // Temporaire : remplacé par Admin/DashboardController (Membre B — B9).
     Route::view('/', 'espace.accueil', ['titre' => 'Tableau de bord administrateur'])->name('dashboard');
+
+    // Catégories (Membre A — A4)
+    Route::resource('categories', CategorieController::class)
+        ->parameters(['categories' => 'categorie']);
 
     // Comptes utilisateurs (Membre A — A3)
     Route::resource('comptes', UserController::class)
