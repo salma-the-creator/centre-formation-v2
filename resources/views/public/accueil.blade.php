@@ -3,39 +3,122 @@
 @section('title', 'Accueil')
 
 @section('content')
-    <section>
-        <h1>Bienvenue au {{ config('app.name') }}</h1>
+<section class="home-hero">
+    <div class="home-hero-content">
+        <span class="section-eyebrow">
+            Bienvenue au {{ config('app.name') }}
+        </span>
+        <h1>
+            Développez vos compétences.
+            <span>Construisez votre avenir.</span>
+        </h1>
+
         <p>
-            Des formations courtes et pratiques, encadrées par des formateurs expérimentés,
-            en petits groupes et avec un suivi personnalisé.
+            {{ config('app.name') }} vous accompagne avec des formations
+            professionnelles, pratiques et adaptées aux exigences du marché.
+            Apprenez auprès de formateurs expérimentés et progressez à votre rythme.
         </p>
-        <p>
-            <a href="{{ route('catalogue') }}">Voir toutes les formations</a>
-            | <a href="{{ route('contact') }}">Nous contacter</a>
-        </p>
-    </section>
 
-    @if ($categories->isNotEmpty())
-        <section>
-            <h2>Nos domaines</h2>
-            <ul>
-                @foreach ($categories as $categorie)
-                    <li>
-                        <a href="{{ route('catalogue', ['categorie' => $categorie->id]) }}">{{ $categorie->nom }}</a>
-                        ({{ $categorie->formations_count }} formation{{ $categorie->formations_count > 1 ? 's' : '' }})
-                    </li>
-                @endforeach
-            </ul>
-        </section>
-    @endif
+        <div class="hero-actions">
+            <a href="{{ route('catalogue') }}" class="btn-primary">
+                Découvrir nos formations
+                <span aria-hidden="true">→</span>
+            </a>
 
-    <section>
-        <h2>Dernières formations</h2>
+            <a href="{{ route('contact') }}" class="btn-secondary">
+                Nous contacter
+            </a>
+        </div>
 
+        <div class="hero-trust">
+            <span class="trust-icon">✓</span>
+            Un accompagnement personnalisé tout au long de votre parcours
+        </div>
+    </div>
+
+    <div class="home-hero-visual">
+        <div class="hero-visual-main">
+            <div class="hero-visual-icon">✦</div>
+            <span>APPRENDRE · PROGRESSER · RÉUSSIR</span>
+            <strong>Votre réussite commence ici.</strong>
+            <p>Des compétences concrètes pour un avenir professionnel.</p>
+        </div>
+
+        <div class="hero-floating-card">
+            <span class="floating-icon">↗</span>
+            <div>
+                <strong>Votre potentiel</strong>
+                <small>À développer chaque jour</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+@if ($categories->isNotEmpty())
+<section class="public-section">
+    <div class="section-heading">
+        <div>
+            <span class="section-eyebrow">NOS DOMAINES</span>
+            <h2>Explorez nos domaines de formation</h2>
+            <p>Découvrez les compétences que vous pouvez développer.</p>
+        </div>
+        <a href="{{ route('catalogue') }}" class="text-link">
+            Toutes les formations →
+        </a>
+    </div>
+
+    <div class="category-grid">
+        @foreach ($categories as $categorie)
+        <a class="category-card"
+            href="{{ route('catalogue', ['categorie' => $categorie->id]) }}">
+            <span class="category-symbol">✦</span>
+            <h3>{{ $categorie->nom }}</h3>
+            <p>
+                {{ $categorie->formations_count }}
+                formation{{ $categorie->formations_count > 1 ? 's' : '' }}
+            </p>
+            <span class="category-arrow">↗</span>
+        </a>
+        @endforeach
+    </div>
+</section>
+@endif
+
+<section class="public-section">
+    <div class="section-heading">
+        <div>
+            <span class="section-eyebrow">APPRENEZ AVEC NOUS</span>
+            <h2>Nos dernières formations</h2>
+            <p>Des programmes conçus pour développer vos compétences.</p>
+        </div>
+
+        <a href="{{ route('catalogue') }}" class="text-link">
+            Voir le catalogue →
+        </a>
+    </div>
+
+    <div class="formation-grid">
         @forelse ($formations as $formation)
-            @include('public._carte-formation')
+        @include('public._carte-formation')
         @empty
-            <p>Aucune formation n'est proposée pour le moment.</p>
+        <div class="public-empty">
+            <span>✦</span>
+            <h3>Aucune formation disponible</h3>
+            <p>Nos prochaines formations seront bientôt publiées.</p>
+        </div>
         @endforelse
-    </section>
+    </div>
+</section>
+
+<section class="home-cta">
+    <div>
+        <span class="section-eyebrow">PRÊT À COMMENCER ?</span>
+        <h2>Investissez dans vos compétences.</h2>
+        <p>Contactez notre équipe pour trouver la formation qui vous correspond.</p>
+    </div>
+
+    <a href="{{ route('contact') }}" class="btn-light">
+        Parler à notre équipe →
+    </a>
+</section>
 @endsection

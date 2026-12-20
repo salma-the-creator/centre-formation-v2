@@ -3,28 +3,83 @@
 @section('title', 'Présentation du centre')
 
 @section('content')
-    {{-- Texte de présentation : à adapter avec les informations réelles du cahier des charges. --}}
-    <h1>Le centre</h1>
-
+<section class="presentation-hero">
+    <span class="section-eyebrow">Le centre</span>
+    <h1>Former aujourd'hui, réussir demain.</h1>
     <p>
-        {{ config('app.name') }} propose des formations professionnelles en informatique,
-        en langues et en gestion, destinées aux étudiants comme aux salariés.
+        {{ config('app.name') }} propose des formations professionnelles
+        en informatique, en langues et en gestion, destinées aux étudiants
+        comme aux salariés.
     </p>
+</section>
 
-    <h2>Notre approche</h2>
-    <ul>
-        <li>Des groupes à effectif limité pour un vrai suivi de chaque apprenant.</li>
-        <li>Des formateurs issus du terrain, choisis pour leur expérience.</li>
-        <li>Des salles équipées : salles informatiques, salles de cours et de conférence.</li>
-        <li>Un espace en ligne pour consulter son emploi du temps, ses absences et ses paiements.</li>
-    </ul>
+<section class="presentation-section">
+    <div class="presentation-intro">
+        <span class="section-eyebrow">NOTRE APPROCHE</span>
+        <h2>Une formation centrée sur votre réussite.</h2>
+        <p>
+            Nous privilégions l'apprentissage pratique, l'encadrement
+            personnalisé et le développement de compétences utiles
+            dans le monde professionnel.
+        </p>
+    </div>
 
-    <h2>Comment s'inscrire ?</h2>
-    <ol>
-        <li>Choisissez une formation dans le <a href="{{ route('catalogue') }}">catalogue</a>.</li>
-        <li>Contactez-nous ou passez au centre : nous vous proposons un groupe et ses dates.</li>
-        <li>Après votre inscription, vous recevez vos identifiants pour accéder à votre espace étudiant.</li>
-    </ol>
+    <div class="presentation-features">
+        <article class="presentation-feature">
+            <span>01</span>
+            <h3>Un suivi personnalisé</h3>
+            <p>Des groupes à effectif limité pour un vrai suivi de chaque apprenant.</p>
+        </article>
 
-    <p><a href="{{ route('contact') }}">Une question ? Contactez-nous.</a></p>
+        <article class="presentation-feature">
+            <span>02</span>
+            <h3>Des formateurs expérimentés</h3>
+            <p>Des formateurs issus du terrain, choisis pour leur expérience.</p>
+        </article>
+
+        <article class="presentation-feature">
+            <span>03</span>
+            <h3>Des espaces adaptés</h3>
+            <p>Des salles équipées : salles informatiques, salles de cours et de conférence.</p>
+        </article>
+
+        <article class="presentation-feature">
+            <span>04</span>
+            <h3>Un espace en ligne</h3>
+            <p>Consultez votre emploi du temps, vos absences et vos paiements en ligne.</p>
+        </article>
+    </div>
+</section>
+
+<section class="presentation-steps">
+    <span class="section-eyebrow">COMMENT NOUS REJOINDRE ?</span>
+    <h2>Votre parcours en trois étapes</h2>
+
+    <div class="steps-grid">
+        <article>
+            <span>01</span>
+            <h3>Choisissez</h3>
+            <p>Choisissez une formation dans notre catalogue.</p>
+        </article>
+
+        <article>
+            <span>02</span>
+            <h3>Contactez-nous</h3>
+            <p>Nous vous proposons un groupe et ses dates.</p>
+        </article>
+
+        <article>
+            <span>03</span>
+            <h3>Commencez</h3>
+            <p>Après votre inscription, recevez vos identifiants pour accéder à votre espace étudiant.</p>
+        </article>
+    </div>
+
+    <a href="{{ route('catalogue') }}" class="btn-primary">
+        Découvrir nos formations →
+    </a>
+    <a href="{{ route('contact') }}" class="text-link">
+        Une question ? Contactez-nous.
+    </a>
+</section>
 @endsection

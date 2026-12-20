@@ -226,8 +226,8 @@ $pourcentageAnnule = $totalInscriptions > 0
                     </div>
                     <div class="bar-track">
                         <div class="bar-fill bar-red"
-    @style(['width' => $pourcentageAbsent.'%'])>
-</div>
+                            @style(['width'=> $pourcentageAbsent.'%'])>
+                        </div>
                     </div>
                 </div>
 
@@ -237,169 +237,169 @@ $pourcentageAnnule = $totalInscriptions > 0
                         <strong>{{ $presences['retard'] }}</strong>
                     </div>
                     <div class="bar-track">
-                        <<div class="bar-fill bar-orange"
-    @style(['width' => $pourcentageRetard.'%'])>
-</div>
+                        <div class="bar-fill bar-orange"
+                            @style(['width'=> $pourcentageRetard.'%'])>
                     </div>
-                </div>
-
-                <div class="bar-item">
-                    <div class="bar-label">
-                        <span>Absences justifiées</span>
-                        <strong>{{ $presences['absence_justifiee'] }}</strong>
-                    </div>
-                    <div class="bar-track">
-                        <div class="bar-fill bar-blue"
-    @style(['width' => $pourcentageJustifie.'%'])>
-</div>
-                    </div>
-                </div>
-
-                <div class="attendance-total">
-                    <span>Total des enregistrements</span>
-                    <strong>{{ $totalPresences }}</strong>
                 </div>
             </div>
-        </article>
 
-    </section>
+            <div class="bar-item">
+                <div class="bar-label">
+                    <span>Absences justifiées</span>
+                    <strong>{{ $presences['absence_justifiee'] }}</strong>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill bar-blue"
+                        @style(['width'=> $pourcentageJustifie.'%'])>
+                    </div>
+                </div>
+            </div>
 
-    {{-- Situation financière --}}
-    <section class="dashboard-panel finance-panel">
+            <div class="attendance-total">
+                <span>Total des enregistrements</span>
+                <strong>{{ $totalPresences }}</strong>
+            </div>
+</div>
+</article>
+
+</section>
+
+{{-- Situation financière --}}
+<section class="dashboard-panel finance-panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Situation financière</h2>
+            <p>Suivi des encaissements et des soldes</p>
+        </div>
+        <span class="panel-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <path d="M2 10h20M16 15h2" />
+            </svg>
+        </span>
+    </div>
+
+    <div class="finance-grid">
+        <div class="finance-card">
+            <span class="finance-label">Total encaissé</span>
+            <strong class="finance-value finance-green">
+                {{ number_format($finances['encaisse'], 2, ',', ' ') }} DH
+            </strong>
+        </div>
+
+        <div class="finance-card">
+            <span class="finance-label">Solde restant à payer</span>
+            <strong class="finance-value finance-orange">
+                {{ number_format($finances['solde_restant'], 2, ',', ' ') }} DH
+            </strong>
+        </div>
+    </div>
+
+    <div class="finance-progress-heading">
+        <span>Progression des encaissements</span>
+        <strong>{{ number_format($pourcentageEncaisse, 1, ',', ' ') }} %</strong>
+    </div>
+
+    <div class="finance-progress">
+        <div @style(['width'=> $pourcentageEncaisse.'%'])></div>
+    </div>
+</section>
+
+{{-- Activité récente --}}
+<section class="recent-grid">
+
+    <article class="dashboard-panel table-panel">
         <div class="panel-heading">
             <div>
-                <h2>Situation financière</h2>
-                <p>Suivi des encaissements et des soldes</p>
+                <h2>Derniers paiements</h2>
+                <p>Les opérations financières récentes</p>
             </div>
             <span class="panel-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <rect x="2" y="5" width="20" height="14" rx="2" />
-                    <path d="M2 10h20M16 15h2" />
+                    <path d="M12 8v4l3 2" />
+                    <circle cx="12" cy="12" r="9" />
                 </svg>
             </span>
         </div>
 
-        <div class="finance-grid">
-            <div class="finance-card">
-                <span class="finance-label">Total encaissé</span>
-                <strong class="finance-value finance-green">
-                    {{ number_format($finances['encaisse'], 2, ',', ' ') }} DH
-                </strong>
-            </div>
+        <div class="table-responsive">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>Étudiant</th>
+                        <th>Date</th>
+                        <th>Montant</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($derniersPaiements as $paiement)
+                    <tr>
+                        <td>{{ $paiement->inscription?->etudiant?->nom_complet ?? 'Étudiant inconnu' }}</td>
+                        <td>{{ $paiement->date_paiement?->format('d/m/Y') ?? '—' }}</td>
+                        <td class="table-amount">
+                            {{ number_format((float) $paiement->montant, 2, ',', ' ') }} DH
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="3" class="empty-state">Aucun paiement enregistré.</td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </article>
 
-            <div class="finance-card">
-                <span class="finance-label">Solde restant à payer</span>
-                <strong class="finance-value finance-orange">
-                    {{ number_format($finances['solde_restant'], 2, ',', ' ') }} DH
-                </strong>
+    <article class="dashboard-panel table-panel">
+        <div class="panel-heading">
+            <div>
+                <h2>Dernières inscriptions</h2>
+                <p>Les inscriptions les plus récentes</p>
             </div>
+            <span class="panel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="10" cy="7" r="4" />
+                    <path d="M20 8v6M17 11h6" />
+                </svg>
+            </span>
         </div>
 
-        <div class="finance-progress-heading">
-            <span>Progression des encaissements</span>
-            <strong>{{ number_format($pourcentageEncaisse, 1, ',', ' ') }} %</strong>
+        <div class="table-responsive">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>Étudiant</th>
+                        <th>Groupe</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($dernieresInscriptions as $inscription)
+                    <tr>
+                        <td>{{ $inscription->etudiant?->nom_complet ?? 'Étudiant inconnu' }}</td>
+                        <td>{{ $inscription->groupe?->nom ?? '—' }}</td>
+                        <td>
+                            @if ($inscription->statut === \App\Models\Inscription::STATUT_CONFIRMEE)
+                            <span class="status-pill status-confirmed">Confirmée</span>
+                            @elseif ($inscription->statut === \App\Models\Inscription::STATUT_EN_ATTENTE)
+                            <span class="status-pill status-pending">En attente</span>
+                            @else
+                            <span class="status-pill status-cancelled">Annulée</span>
+                            @endif
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="3" class="empty-state">Aucune inscription enregistrée.</td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
+    </article>
 
-        <div class="finance-progress">
-            <div @style(['width' => $pourcentageEncaisse.'%'])></div>
-        </div>
-    </section>
-
-    {{-- Activité récente --}}
-    <section class="recent-grid">
-
-        <article class="dashboard-panel table-panel">
-            <div class="panel-heading">
-                <div>
-                    <h2>Derniers paiements</h2>
-                    <p>Les opérations financières récentes</p>
-                </div>
-                <span class="panel-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <path d="M12 8v4l3 2" />
-                        <circle cx="12" cy="12" r="9" />
-                    </svg>
-                </span>
-            </div>
-
-            <div class="table-responsive">
-                <table class="modern-table">
-                    <thead>
-                        <tr>
-                            <th>Étudiant</th>
-                            <th>Date</th>
-                            <th>Montant</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($derniersPaiements as $paiement)
-                        <tr>
-                            <td>{{ $paiement->inscription?->etudiant?->nom_complet ?? 'Étudiant inconnu' }}</td>
-                            <td>{{ $paiement->date_paiement?->format('d/m/Y') ?? '—' }}</td>
-                            <td class="table-amount">
-                                {{ number_format((float) $paiement->montant, 2, ',', ' ') }} DH
-                            </td>
-                        </tr>
-                        @empty
-                        <tr>
-                            <td colspan="3" class="empty-state">Aucun paiement enregistré.</td>
-                        </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </article>
-
-        <article class="dashboard-panel table-panel">
-            <div class="panel-heading">
-                <div>
-                    <h2>Dernières inscriptions</h2>
-                    <p>Les inscriptions les plus récentes</p>
-                </div>
-                <span class="panel-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                        <circle cx="10" cy="7" r="4" />
-                        <path d="M20 8v6M17 11h6" />
-                    </svg>
-                </span>
-            </div>
-
-            <div class="table-responsive">
-                <table class="modern-table">
-                    <thead>
-                        <tr>
-                            <th>Étudiant</th>
-                            <th>Groupe</th>
-                            <th>Statut</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($dernieresInscriptions as $inscription)
-                        <tr>
-                            <td>{{ $inscription->etudiant?->nom_complet ?? 'Étudiant inconnu' }}</td>
-                            <td>{{ $inscription->groupe?->nom ?? '—' }}</td>
-                            <td>
-                                @if ($inscription->statut === \App\Models\Inscription::STATUT_CONFIRMEE)
-                                <span class="status-pill status-confirmed">Confirmée</span>
-                                @elseif ($inscription->statut === \App\Models\Inscription::STATUT_EN_ATTENTE)
-                                <span class="status-pill status-pending">En attente</span>
-                                @else
-                                <span class="status-pill status-cancelled">Annulée</span>
-                                @endif
-                            </td>
-                        </tr>
-                        @empty
-                        <tr>
-                            <td colspan="3" class="empty-state">Aucune inscription enregistrée.</td>
-                        </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </article>
-
-    </section>
+</section>
 
 </div>
 @endsection
