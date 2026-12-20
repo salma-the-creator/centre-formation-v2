@@ -1,29 +1,37 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-/**
- * Relations paiements() / presences() et méthodes solde() / etatPaiement()
- * sont ajoutées par le Membre B (B1).
- */
 #[Fillable([
-    'etudiant_id', 'groupe_id', 'date_inscription', 'montant_convenu',
-    'statut', 'observation',
+    'etudiant_id',
+    'groupe_id',
+    'date_inscription',
+    'montant_convenu',
+    'statut',
+    'observation',
 ])]
 class Inscription extends Model
 {
     public const STATUT_EN_ATTENTE = 'en_attente';
-
     public const STATUT_CONFIRMEE = 'confirmee';
-
     public const STATUT_ANNULEE = 'annulee';
 
-    public const STATUTS = [self::STATUT_EN_ATTENTE, self::STATUT_CONFIRMEE, self::STATUT_ANNULEE];
+    public const STATUTS = [
+        self::STATUT_EN_ATTENTE,
+        self::STATUT_CONFIRMEE,
+        self::STATUT_ANNULEE,
+    ];
+
+    public const LIBELLES_STATUT = [
+        self::STATUT_EN_ATTENTE => 'En attente',
+        self::STATUT_CONFIRMEE => 'Confirmée',
+        self::STATUT_ANNULEE => 'Annulée',
+    ];
 
     protected $table = 'inscriptions';
 
@@ -40,26 +48,56 @@ class Inscription extends Model
         return $this->belongsTo(Etudiant::class);
     }
 
-    /** Groupe : modèle du Membre B. */
     public function groupe(): BelongsTo
     {
         return $this->belongsTo(Groupe::class);
     }
 
-    public const LIBELLES_STATUT = [
-        self::STATUT_EN_ATTENTE => 'En attente',
-        self::STATUT_CONFIRMEE => 'Confirmée',
-        self::STATUT_ANNULEE => 'Annulée',
-    ];
+    public function paiements(): HasMany
+    {
+        return $this->hasMany(Paiement::class);
+    }
+
+    public function presences(): HasMany
+    {
+        return $this->hasMany(Presence::class);
+    }
 
     public function getStatutLibelleAttribute(): string
     {
         return self::LIBELLES_STATUT[$this->statut] ?? $this->statut;
     }
 
-    /** En attente ou confirmée = place occupée dans le groupe. */
     public function scopeOccupePlace(Builder $query): Builder
     {
-        return $query->whereIn('statut', [self::STATUT_EN_ATTENTE, self::STATUT_CONFIRMEE]);
+        return $query->whereIn('statut', [
+            self::STATUT_EN_ATTENTE,
+            self::STATUT_CONFIRMEE,
+        ]);
+    }
+
+    // Montant restant à payer
+    public function solde(): float
+    {
+        $totalPaye = (float) $this->paiements()->sum('montant');
+
+        return max(0, round((float) $this->montant_convenu - $totalPaye, 2));
+    }
+
+    // État du paiement
+    public function etatPaiement(): string
+    {
+        $totalPaye = (float) $this->paiements()->sum('montant');
+        $montantConvenu = (float) $this->montant_convenu;
+
+        if ($totalPaye <= 0) {
+            return 'Non payé';
+        }
+
+        if ($totalPaye >= $montantConvenu) {
+            return 'Payé';
+        }
+
+        return 'Partiel';
     }
 }

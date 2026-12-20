@@ -1,43 +1,54 @@
-{{--
-    Layout public MINIMAL pour afficher les pages du site (A9),
-    en attendant le layout public complet du Membre B (B2) : CSS responsive, pied de page, etc.
---}}
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title') — {{ config('app.name') }}</title>
+
+    <title>@yield('title', 'Accueil') — {{ config('app.name') }}</title>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-    <header>
-        <strong><a href="{{ route('accueil') }}">{{ config('app.name') }}</a></strong>
-        <nav style="display: inline">
-            | <a href="{{ route('accueil') }}">Accueil</a>
-            | <a href="{{ route('presentation') }}">Le centre</a>
-            | <a href="{{ route('catalogue') }}">Formations</a>
-            | <a href="{{ route('contact') }}">Contact</a>
-            |
-            @auth
-                <a href="{{ route(auth()->user()->dashboardRoute()) }}">Mon espace</a>
-            @else
-                <a href="{{ route('login') }}">Se connecter</a>
-            @endauth
-        </nav>
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="brand" href="{{ route('accueil') }}">
+                {{ config('app.name') }}
+            </a>
+
+            <nav class="main-nav" aria-label="Navigation principale">
+                <a href="{{ route('accueil') }}">Accueil</a>
+                <a href="{{ route('presentation') }}">Le centre</a>
+                <a href="{{ route('catalogue') }}">Formations</a>
+                <a href="{{ route('contact') }}">Contact</a>
+
+                @auth
+                    <a class="nav-button"
+                       href="{{ route(auth()->user()->dashboardRoute()) }}">
+                        Mon espace
+                    </a>
+                @else
+                    <a class="nav-button" href="{{ route('login') }}">
+                        Se connecter
+                    </a>
+                @endauth
+            </nav>
+        </div>
     </header>
-    <hr>
 
-    @if (session('success'))
-        <p style="color: green">{{ session('success') }}</p>
-    @endif
+    <main class="container page-content">
+        @include('partials.alerts')
 
-    <main>
         @yield('content')
     </main>
 
-    <hr>
-    <footer>
-        <small>&copy; {{ date('Y') }} {{ config('app.name') }}</small>
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; {{ date('Y') }} {{ config('app.name') }}.
+                Tous droits réservés.
+            </p>
+        </div>
     </footer>
 </body>
 </html>

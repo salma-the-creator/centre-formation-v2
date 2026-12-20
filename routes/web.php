@@ -12,12 +12,17 @@ use App\Http\Controllers\Etudiant\EspaceEtudiantController;
 use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\GroupeController;
+use App\Http\Controllers\Admin\SalleController;
+use App\Http\Controllers\Admin\SeanceController;
 
 /*
 |--------------------------------------------------------------------------
 | Espace public (Membre A — A9)
 |--------------------------------------------------------------------------
 */
+
+// Groupes (Membre B — B4)
 Route::get('/', [SiteController::class, 'accueil'])->name('accueil');
 Route::get('/le-centre', [SiteController::class, 'presentation'])->name('presentation');
 Route::get('/formations', [SiteController::class, 'catalogue'])->name('catalogue');
@@ -55,6 +60,7 @@ Route::middleware('auth')->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+
     // Temporaire : remplacé par Admin/DashboardController (Membre B — B9).
     Route::view('/', 'espace.accueil', ['titre' => 'Tableau de bord administrateur'])->name('dashboard');
 
@@ -71,6 +77,15 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     // Formations (Membre A — A7)
     Route::resource('formations', FormationController::class);
 
+    // Groupes (Membre B — B4)
+    Route::resource('groupes', GroupeController::class);
+
+    // Groupes (Membre B — B4)
+    Route::resource('groupes', GroupeController::class);
+
+    // Salles (Membre B — B5)
+    Route::resource('salles', SalleController::class);
+    Route::resource('seances', SeanceController::class);
     // Inscriptions (Membre A — A8) : pas de suppression, on annule (historique).
     Route::resource('inscriptions', InscriptionController::class)->only(['index', 'create', 'store', 'show']);
     Route::patch('inscriptions/{inscription}/statut', [InscriptionController::class, 'updateStatut'])

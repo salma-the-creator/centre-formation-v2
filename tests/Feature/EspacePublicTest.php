@@ -44,11 +44,30 @@ class EspacePublicTest extends TestCase
     {
         $info = Categorie::factory()->create(['nom' => 'Informatique']);
         $langues = Categorie::factory()->create(['nom' => 'Langues']);
-        Formation::factory()->create(['intitule' => 'Laravel', 'categorie_id' => $info->id]);
-        Formation::factory()->create(['intitule' => 'Anglais', 'categorie_id' => $langues->id]);
 
-        $this->get('/formations?recherche=lara')->assertSee('Laravel')->assertDontSee('Anglais');
-        $this->get("/formations?categorie={$langues->id}")->assertSee('Anglais')->assertDontSee('Laravel');
+        Formation::factory()->create([
+            'intitule' => 'Laravel',
+            'categorie_id' => $info->id,
+        ]);
+
+        Formation::factory()->create([
+            'intitule' => 'Anglais',
+            'categorie_id' => $langues->id,
+        ]);
+
+        $this->get('/formations?recherche=lara')
+            ->assertOk()
+            ->assertViewHas('formations', function ($formations) {
+                return $formations->total() === 1
+                    && $formations->first()->intitule === 'Laravel';
+            });
+
+        $this->get("/formations?categorie={$langues->id}")
+            ->assertOk()
+            ->assertViewHas('formations', function ($formations) {
+                return $formations->total() === 1
+                    && $formations->first()->intitule === 'Anglais';
+            });
     }
 
     public function test_le_catalogue_est_pagine(): void
@@ -56,7 +75,7 @@ class EspacePublicTest extends TestCase
         Formation::factory()->count(11)->create();
 
         $this->get('/formations')
-            ->assertViewHas('formations', fn ($f) => $f->count() === 9 && $f->total() === 11);
+            ->assertViewHas('formations', fn($f) => $f->count() === 9 && $f->total() === 11);
     }
 
     public function test_detail_d_une_formation_du_catalogue(): void
