@@ -16,6 +16,9 @@ use App\Http\Controllers\Admin\GroupeController;
 use App\Http\Controllers\Admin\SalleController;
 use App\Http\Controllers\Admin\SeanceController;
 use App\Http\Controllers\Admin\PaiementController;
+use App\Http\Controllers\Admin\PresenceController;
+use App\Http\Controllers\Formateur\EspaceFormateurController;
+use App\Http\Controllers\Admin\DashboardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -63,7 +66,7 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
 
     // Temporaire : remplacé par Admin/DashboardController (Membre B — B9).
-    Route::view('/', 'espace.accueil', ['titre' => 'Tableau de bord administrateur'])->name('dashboard');
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     // Catégories (Membre A — A4)
     Route::resource('categories', CategorieController::class)
@@ -77,9 +80,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     // Formations (Membre A — A7)
     Route::resource('formations', FormationController::class);
-
-    // Groupes (Membre B — B4)
-    Route::resource('groupes', GroupeController::class);
 
     // Groupes (Membre B — B4)
     Route::resource('groupes', GroupeController::class);
@@ -98,6 +98,15 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     Route::get('paiements/{paiement}/recu', [PaiementController::class, 'recu'])
         ->name('paiements.recu');
+    // Présences (Membre B — B8)
+    Route::get('presences', [PresenceController::class, 'index'])
+        ->name('presences.index');
+
+    Route::get('presences/{seance}', [PresenceController::class, 'show'])
+        ->name('presences.show');
+
+    Route::post('presences/{seance}', [PresenceController::class, 'enregistrer'])
+        ->name('presences.enregistrer');
 
     // Comptes utilisateurs (Membre A — A3)
     Route::resource('comptes', UserController::class)
@@ -113,8 +122,15 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'role:formateur'])->prefix('formateur')->name('formateur.')->group(function () {
-    // Temporaire : remplacé par Formateur/EspaceFormateurController (Membre B — B8).
-    Route::view('/', 'espace.accueil', ['titre' => 'Espace formateur'])->name('dashboard');
+
+    Route::get('/', [EspaceFormateurController::class, 'dashboard'])
+        ->name('dashboard');
+
+    Route::get('/seances/{seance}', [EspaceFormateurController::class, 'show'])
+        ->name('seances.show');
+
+    Route::post('/seances/{seance}/presences', [EspaceFormateurController::class, 'enregistrer'])
+        ->name('presences.enregistrer');
 });
 
 /*

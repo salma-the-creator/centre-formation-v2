@@ -57,7 +57,7 @@ class PaiementController extends Controller
     /**
      * Formulaire d'enregistrement d'un paiement.
      */
-    public function create(Request $request): View
+    public function create(Request $request): View|RedirectResponse
     {
         $inscription = Inscription::with([
             'etudiant',

@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,7 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+
 <body class="dashboard-body">
 
     <header class="dashboard-header">
@@ -36,35 +37,35 @@
                 </a>
 
                 @if (auth()->user()->isAdmin())
-                    <span class="menu-heading">Administration</span>
+                <span class="menu-heading">Administration</span>
 
-                    <a href="{{ route('admin.comptes.index') }}">Comptes</a>
-                    <a href="{{ route('admin.categories.index') }}">Catégories</a>
-                    <a href="{{ route('admin.etudiants.index') }}">Étudiants</a>
-                    <a href="{{ route('admin.formateurs.index') }}">Formateurs</a>
-                    <a href="{{ route('admin.formations.index') }}">Formations</a>
-                    <a href="{{ route('admin.groupes.index') }}">Groupes</a>
-                    <a href="{{ route('admin.salles.index') }}">Salles</a>
-                    <a href="{{ route('admin.seances.index') }}">Séances / Planning</a>
-                    <a href="{{ route('admin.inscriptions.index') }}">Inscriptions</a>
-                    <a href="{{ route('admin.paiements.index') }}">Paiements</a>
+                <a href="{{ route('admin.comptes.index') }}">Comptes</a>
+                <a href="{{ route('admin.categories.index') }}">Catégories</a>
+                <a href="{{ route('admin.etudiants.index') }}">Étudiants</a>
+                <a href="{{ route('admin.formateurs.index') }}">Formateurs</a>
+                <a href="{{ route('admin.formations.index') }}">Formations</a>
+                <a href="{{ route('admin.groupes.index') }}">Groupes</a>
+                <a href="{{ route('admin.salles.index') }}">Salles</a>
+                <a href="{{ route('admin.seances.index') }}">Séances / Planning</a>
+                <a href="{{ route('admin.inscriptions.index') }}">Inscriptions</a>
+                <a href="{{ route('admin.paiements.index') }}">Paiements</a>
+                <a href="{{ route('admin.presences.index') }}">Présences</a>
                 @endif
 
                 @if (auth()->user()->isFormateur())
-                    <span class="menu-heading">Espace formateur</span>
-                    <p class="menu-information">
-                        Les autres fonctionnalités seront ajoutées
-                        avec les modules de gestion des séances et présences.
-                    </p>
+                <span class="menu-heading">Espace formateur</span>
+                <a href="{{ route('formateur.dashboard') }}">
+                    Tableau de bord
+                </a>
                 @endif
 
                 @if (auth()->user()->isEtudiant())
-                    <span class="menu-heading">Mon suivi</span>
+                <span class="menu-heading">Mon suivi</span>
 
-                    <a href="{{ route('etudiant.formations') }}">Mes formations</a>
-                    <a href="{{ route('etudiant.emploi-du-temps') }}">Emploi du temps</a>
-                    <a href="{{ route('etudiant.absences') }}">Mes absences</a>
-                    <a href="{{ route('etudiant.paiements') }}">Mes paiements</a>
+                <a href="{{ route('etudiant.formations') }}">Mes formations</a>
+                <a href="{{ route('etudiant.emploi-du-temps') }}">Emploi du temps</a>
+                <a href="{{ route('etudiant.absences') }}">Mes absences</a>
+                <a href="{{ route('etudiant.paiements') }}">Mes paiements</a>
                 @endif
 
                 <span class="menu-heading">Mon compte</span>
@@ -90,6 +91,9 @@
             @include('partials.alerts')
 
             <section class="page-content-inner">
+
+
+
                 @yield('content')
             </section>
         </main>
@@ -104,4 +108,5 @@
     </footer>
 
 </body>
+
 </html>
