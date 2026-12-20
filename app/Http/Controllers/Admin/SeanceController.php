@@ -16,10 +16,10 @@ class SeanceController extends Controller
     public function index(Request $request): View
     {
         $seances = Seance::with([
-                'groupe.formation',
-                'groupe.formateur',
-                'salle',
-            ])
+            'groupe.formation',
+            'groupe.formateur',
+            'salle',
+        ])
             ->when($request->filled('date'), function ($query) use ($request) {
                 $query->whereDate('date', $request->date);
             })
@@ -99,9 +99,9 @@ class SeanceController extends Controller
                 ->orderBy('nom')
                 ->get(),
             'salles' => Salle::where(function ($query) use ($seance) {
-                    $query->where('statut', 'en_service')
-                        ->orWhere('id', $seance->salle_id);
-                })
+                $query->where('statut', 'en_service')
+                    ->orWhere('id', $seance->salle_id);
+            })
                 ->orderBy('nom')
                 ->get(),
         ]);
@@ -263,8 +263,13 @@ class SeanceController extends Controller
             ->exists();
 
         if ($conflitFormateur) {
-            $erreurs['groupe_id'] =
-                'Ce formateur possède déjà une séance sur ce créneau.';
+            $message = 'Ce formateur possède déjà une séance sur ce créneau.';
+
+            if (isset($erreurs['groupe_id'])) {
+                $erreurs['groupe_id'] .= ' ' . $message;
+            } else {
+                $erreurs['groupe_id'] = $message;
+            }
         }
 
         return $erreurs;

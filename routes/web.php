@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\GroupeController;
 use App\Http\Controllers\Admin\SalleController;
 use App\Http\Controllers\Admin\SeanceController;
+use App\Http\Controllers\Admin\PaiementController;
 
 /*
 |--------------------------------------------------------------------------
@@ -90,6 +91,13 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('inscriptions', InscriptionController::class)->only(['index', 'create', 'store', 'show']);
     Route::patch('inscriptions/{inscription}/statut', [InscriptionController::class, 'updateStatut'])
         ->name('inscriptions.statut');
+
+    // Paiements et reçus PDF (Membre B — B7)
+    Route::resource('paiements', PaiementController::class)
+        ->only(['index', 'create', 'store', 'show']);
+
+    Route::get('paiements/{paiement}/recu', [PaiementController::class, 'recu'])
+        ->name('paiements.recu');
 
     // Comptes utilisateurs (Membre A — A3)
     Route::resource('comptes', UserController::class)

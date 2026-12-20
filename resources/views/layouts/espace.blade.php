@@ -47,6 +47,7 @@
                     <a href="{{ route('admin.salles.index') }}">Salles</a>
                     <a href="{{ route('admin.seances.index') }}">Séances / Planning</a>
                     <a href="{{ route('admin.inscriptions.index') }}">Inscriptions</a>
+                    <a href="{{ route('admin.paiements.index') }}">Paiements</a>
                 @endif
 
                 @if (auth()->user()->isFormateur())
