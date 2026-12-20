@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,7 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+
 <body>
     <header class="site-header">
         <div class="container header-content">
@@ -17,21 +18,23 @@
             </a>
 
             <nav class="main-nav" aria-label="Navigation principale">
+
                 <a href="{{ route('accueil') }}">Accueil</a>
                 <a href="{{ route('presentation') }}">Le centre</a>
                 <a href="{{ route('catalogue') }}">Formations</a>
                 <a href="{{ route('contact') }}">Contact</a>
 
                 @auth
-                    <a class="nav-button"
-                       href="{{ route(auth()->user()->dashboardRoute()) }}">
-                        Mon espace
-                    </a>
+                <a class="nav-button"
+                    href="{{ route(auth()->user()->dashboardRoute()) }}">
+                    Mon espace
+                </a>
                 @else
-                    <a class="nav-button" href="{{ route('login') }}">
-                        Se connecter
-                    </a>
+                <a class="nav-button" href="{{ route('login') }}">
+                    Se connecter
+                </a>
                 @endauth
+
             </nav>
         </div>
     </header>
@@ -51,4 +54,5 @@
         </div>
     </footer>
 </body>
+
 </html>
